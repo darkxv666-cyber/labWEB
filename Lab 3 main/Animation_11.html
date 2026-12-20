@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анимация 11 - Самолет</title>
+    <link rel="stylesheet" href="animation_11.css">
+</head>
+<body>
+    <div class="container">
+        <div class="flight-path">
+            <span class="city-label left">Донецк</span>
+            <span class="city-label right">Москва</span>
+
+            <input type="range" min="0" max="100" value="0" class="slider" id="flightSlider">
+           
+            <div class="airplane" id="airplane">
+                <div class="plane-body"></div>
+                <div class="plane-wing-left"></div>
+                <div class="plane-wing-right"></div>
+                <div class="plane-tail"></div>
+                <div class="plane-window"></div>
+            </div>
+
+            <div class="clouds" id="clouds">
+                <div class="cloud cloud1"></div>
+                <div class="cloud cloud2"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const slider = document.getElementById('flightSlider');
+        const airplane = document.getElementById('airplane');
+        const clouds = document.getElementById('clouds');
+
+        function updatePlanePosition() {
+            const value = slider.value;
+
+            slider.style.background = `linear-gradient(to right, #000 ${value}%, #808080 ${value}%)`;
+
+            const trackRect = slider.getBoundingClientRect();
+            const pathLeft = trackRect.left;
+            const pathWidth = trackRect.width;
+
+            const x = pathLeft + (pathWidth * value / 100);
+
+            const flightRect = slider.parentElement.getBoundingClientRect();
+            let rel = ((x - flightRect.left) / flightRect.width) * 100;
+
+            rel = Math.max(0, Math.min(rel, 85));
+
+            airplane.style.left = rel + '%';
+
+            let scale = 1;
+            if (value >= 30 && value <= 70) {
+                if (value <= 50) {
+                    scale = 1 + ((value - 30) / 20) * 0.8;
+                } else {
+                    scale = 1.8 - ((value - 50) / 20) * 0.8;
+                }
+            }
+            
+            airplane.style.transform = `translateY(-50%) scale(${scale})`;
+
+            if (value > 30 && value < 70) {
+                clouds.classList.add('visible');
+            } else {
+                clouds.classList.remove('visible');
+            }
+        }
+
+        slider.addEventListener('input', updatePlanePosition);
+
+        updatePlanePosition();
+    </script>
+</body>
+</html>

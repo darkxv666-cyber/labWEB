@@ -1,0 +1,418 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.scene {
+    width: 400px;
+    height: 600px;
+    perspective: 1200px;
+    transform: translateY(100px);
+    position: relative;
+}
+
+.tardis {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: rotate 20s infinite linear;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotateX(-15deg) rotateY(0deg);
+    }
+    to {
+        transform: rotateX(-15deg) rotateY(360deg);
+    }
+}
+
+/* Добавляем тень под будкой */
+.shadow {
+    position: absolute;
+    top: 400px;
+    left: 50%;
+    transform: translateX(-50%) rotateX(90deg);
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0) 70%);
+    border-radius: 50%;
+    filter: blur(10px);
+    z-index: -1;
+}
+
+.lamp {
+    position: absolute;
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 35px;
+    height: 35px;
+    transform-style: preserve-3d;
+}
+
+.lamp-face {
+    position: absolute;
+    background: linear-gradient(135deg, #ffffff 0%, #e8e8e8 100%);
+    border: 1px solid #d0d0d0;
+}
+
+.lamp-front {
+    width: 35px;
+    height: 35px;
+    transform: translateZ(17.5px);
+}
+
+.lamp-back {
+    width: 35px;
+    height: 35px;
+    transform: translateZ(-17.5px) rotateY(180deg);
+}
+
+.lamp-left {
+    width: 35px;
+    height: 35px;
+    transform: rotateY(-90deg) translateZ(17.5px);
+}
+
+.lamp-right {
+    width: 35px;
+    height: 35px;
+    transform: rotateY(90deg) translateZ(17.5px);
+}
+
+.lamp-top {
+    width: 35px;
+    height: 35px;
+    background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+    transform: rotateX(90deg) translateZ(17.5px);
+}
+
+.lamp-bottom {
+    width: 35px;
+    height: 35px;
+    background: #d0d0d0;
+    transform: rotateX(-90deg) translateZ(17.5px);
+}
+
+.roof-top-tier {
+    position: absolute;
+    top: -95px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140px;
+    height: 20px;
+    transform-style: preserve-3d;
+}
+
+.roof-face {
+    position: absolute;
+    background: #2c4a7c;
+    border: 2px solid #1a3050;
+}
+
+.top-tier-top {
+    width: 140px;
+    height: 140px;
+    transform: rotateX(90deg) translateZ(20px);
+}
+
+.top-tier-front {
+    width: 140px;
+    height: 20px;
+    transform: translateZ(70px);
+}
+
+.top-tier-back {
+    width: 140px;
+    height: 20px;
+    transform: translateZ(-70px) rotateY(180deg);
+}
+
+.top-tier-left {
+    width: 140px;
+    height: 20px;
+    transform: rotateY(-90deg) translateZ(70px);
+}
+
+.top-tier-right {
+    width: 140px;
+    height: 20px;
+    transform: rotateY(90deg) translateZ(70px);
+}
+
+.roof-middle-tier {
+    position: absolute;
+    top: -75px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 220px;
+    height: 30px;
+    transform-style: preserve-3d;
+}
+
+.middle-tier-top {
+    width: 220px;
+    height: 220px;
+    transform: rotateX(90deg) translateZ(30px);
+}
+
+.middle-tier-front {
+    width: 220px;
+    height: 30px;
+    transform: translateZ(110px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.middle-tier-back {
+    width: 220px;
+    height: 30px;
+    transform: translateZ(-110px) rotateY(180deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.middle-tier-left {
+    width: 220px;
+    height: 30px;
+    transform: rotateY(-90deg) translateZ(110px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.middle-tier-right {
+    width: 220px;
+    height: 30px;
+    transform: rotateY(90deg) translateZ(110px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.box {
+    width: 200px;
+    height: 400px;
+    position: absolute;
+    top: -45px;
+    left: 50%;
+    transform: translateX(-50%);
+    transform-style: preserve-3d;
+}
+
+.face {
+    position: absolute;
+    background: #3a5a8a;
+    border: 3px solid #1a3050;
+}
+
+.front {
+    width: 200px;
+    height: 400px;
+    transform: translateZ(100px);
+}
+
+.back {
+    width: 200px;
+    height: 400px;
+    transform: translateZ(-100px) rotateY(180deg);
+}
+
+.left {
+    width: 200px;
+    height: 400px;
+    transform: rotateY(-90deg) translateZ(100px);
+}
+
+.right {
+    width: 200px;
+    height: 400px;
+    transform: rotateY(90deg) translateZ(100px);
+}
+
+.top {
+    width: 200px;
+    height: 200px;
+    background: #2c4a7c;
+    transform: rotateX(90deg) translateZ(0);
+}
+
+.bottom {
+    width: 200px;
+    height: 200px;
+    background: #1a3050;
+    transform: rotateX(-90deg) translateZ(400px);
+}
+
+.sign {
+    width: 200px;
+    height: 25px;
+    background: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 10px;
+    color: #1a3050;
+    letter-spacing: 3px;
+    border: 2px solid #1a3050;
+}
+
+.window-row {
+    display: flex;
+    justify-content: space-around;
+    padding: 0 15px;
+    margin-bottom: 20px;
+    margin-top: 15px;
+}
+
+.window {
+    width: 75px;
+    height: 100px;
+    background: #1a3050;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 5px;
+    padding: 8px;
+    border: 3px solid #1a3050;
+}
+
+.pane {
+    background: rgba(220, 240, 255, 0.7);
+    border: 1px solid #0a1020;
+}
+
+.panels-row {
+    display: flex;
+    justify-content: space-around;
+    padding: 0 15px;
+}
+
+.panel-column {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.small-panel {
+    width: 75px;
+    height: 60px;
+    background: #2c4a7c;
+    border: 3px solid #1a3050;
+}
+
+.light-panel {
+    background: rgba(220, 240, 255, 0.8);
+}
+
+/* Исправляем основание (дно) будки */
+.base {
+    position: absolute;
+    top: 355px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 240px;
+    height: 40px;
+    transform-style: preserve-3d;
+}
+
+.base-face {
+    position: absolute;
+    background: #1a3050;
+    border: 2px solid #0a1530;
+}
+
+.base-front {
+    width: 240px;
+    height: 40px;
+    transform: translateZ(120px);
+    background: #0a1530;
+}
+
+.base-back {
+    width: 240px;
+    height: 40px;
+    transform: translateZ(-120px) rotateY(180deg);
+    background: #0a1530;
+}
+
+.base-left {
+    width: 240px;
+    height: 40px;
+    transform: rotateY(-90deg) translateZ(120px);
+    background: #0a1530;
+}
+
+.base-right {
+    width: 240px;
+    height: 40px;
+    transform: rotateY(90deg) translateZ(120px);
+    background: #0a1530;
+}
+
+.base-bottom {
+    width: 260px;
+    height: 260px;
+    background: #050a15;
+    transform: rotateX(-90deg) translateZ(20px);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+}
+
+/* Добавляем ножки для будки */
+.leg {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #050a15;
+    transform-style: preserve-3d;
+}
+
+.leg-1 {
+    top: 390px;
+    left: calc(50% - 130px);
+    transform: translateY(-50%);
+}
+
+.leg-2 {
+    top: 390px;
+    left: calc(50% + 110px);
+    transform: translateY(-50%);
+}
+
+.leg-3 {
+    top: 430px;
+    left: calc(50% - 130px);
+    transform: translateY(-50%);
+}
+
+.leg-4 {
+    top: 430px;
+    left: calc(50% + 110px);
+    transform: translateY(-50%);
+}
+
+/* Добавляем анимацию мигания лампы */
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+.lamp-front, .lamp-back, .lamp-left, .lamp-right {
+    animation: blink 1s infinite;
+}
