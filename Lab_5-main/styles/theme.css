@@ -1,0 +1,46 @@
+[file content begin]
+.theme-component {
+    text-align: center;
+}
+
+.theme-btn {
+    padding: 14px 35px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.theme-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+}
+
+body.dark-theme {
+    background-color: #0f172a;
+    color: #e2e8f0;
+}
+
+body.dark-theme .component {
+    background-color: #1e293b;
+    border-color: #334155;
+}
+
+body.dark-theme header {
+    background: linear-gradient(135deg, #1e3a8a 0%, #5b21b6 100%);
+}
+
+body.light-theme {
+    background-color: #f8fafc;
+    color: #334155;
+}
+
+body.light-theme .component {
+    background-color: #ffffff;
+}
+[file content end]

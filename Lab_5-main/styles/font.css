@@ -1,0 +1,59 @@
+[file content begin]
+.font-controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.font-controls button {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s;
+    letter-spacing: 0.3px;
+}
+
+.font-controls button:hover {
+    background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(139, 92, 246, 0.2);
+}
+
+.font-controls button:active {
+    transform: translateY(0);
+}
+
+.sample-text {
+    padding: 30px;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-radius: 16px;
+    transition: font-size 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    line-height: 1.7;
+    color: #334155;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+body.dark-theme .sample-text {
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    color: #e2e8f0;
+    border-color: #475569;
+}
+
+.sample-text.small {
+    font-size: 15px;
+}
+
+.sample-text.medium {
+    font-size: 19px;
+}
+
+.sample-text.large {
+    font-size: 26px;
+}
+[file content end]

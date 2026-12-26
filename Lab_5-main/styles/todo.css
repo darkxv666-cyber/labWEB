@@ -1,0 +1,89 @@
+.todo-input-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#todo-input {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+#todo-input:focus {
+    outline: none;
+    border-color: #2196F3;
+}
+
+#add-todo-btn {
+    padding: 12px 25px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background-color 0.3s;
+}
+
+#add-todo-btn:hover {
+    background-color: #45a049;
+}
+
+#todo-list {
+    list-style: none;
+    padding: 0;
+}
+
+.todo-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background-color: #f9f9f9;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+body.dark-theme .todo-item {
+    background-color: #3d3d3d;
+}
+
+.todo-item.completed {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.todo-item span {
+    flex: 1;
+    margin-right: 10px;
+}
+
+.todo-item button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-left: 5px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: transform 0.2s;
+}
+
+.todo-item button:hover {
+    transform: scale(1.1);
+}
+
+.complete-btn {
+    background-color: #51cf66;
+    color: white;
+}
+
+.delete-btn {
+    background-color: #ff6b6b;
+    color: white;
+}

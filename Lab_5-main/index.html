@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа №5</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/theme.css">
+    <link rel="stylesheet" href="styles/calc.css">
+    <link rel="stylesheet" href="styles/form.css">
+    <link rel="stylesheet" href="styles/todo.css">
+    <link rel="stylesheet" href="styles/progress.css">
+    <link rel="stylesheet" href="styles/font.css">
+    <link rel="stylesheet" href="styles/hover.css">
+</head>
+<body>
+    <header>
+        <h1>Лабораторная работа №5</h1>
+        <p>Вариант 13</p>
+    </header>
+    
+    <main class="container">
+        
+        <div class="component theme-component">
+            <h2>Переключатель темы</h2>
+            <button id="theme-toggle" class="theme-btn">🌙 Тёмная тема</button>
+        </div>
+
+        <div class="component calc-component">
+            <h2>Калькулятор</h2>
+            <div class="calculator">
+                <input type="text" id="calc-display" readonly>
+                <div class="calc-buttons">
+                    <button onclick="appendToDisplay('7')">7</button>
+                    <button onclick="appendToDisplay('8')">8</button>
+                    <button onclick="appendToDisplay('9')">9</button>
+                    <button onclick="appendToDisplay('/')">/</button>
+                    <button onclick="appendToDisplay('4')">4</button>
+                    <button onclick="appendToDisplay('5')">5</button>
+                    <button onclick="appendToDisplay('6')">6</button>
+                    <button onclick="appendToDisplay('*')">*</button>
+                    <button onclick="appendToDisplay('1')">1</button>
+                    <button onclick="appendToDisplay('2')">2</button>
+                    <button onclick="appendToDisplay('3')">3</button>
+                    <button onclick="appendToDisplay('-')">-</button>
+                    <button onclick="appendToDisplay('0')">0</button>
+                    <button onclick="appendToDisplay('.')">.</button>
+                    <button onclick="calculate()">=</button>
+                    <button onclick="appendToDisplay('+')">+</button>
+                    <button onclick="clearDisplay()" class="clear-btn">C</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="component form-component">
+            <h2>Форма с валидацией</h2>
+            <form id="validation-form">
+                <div class="form-group">
+                    <label>Имя:</label>
+                    <input type="text" id="name" required minlength="2">
+                    <span class="error-message" id="name-error"></span>
+                </div>
+                <div class="form-group">
+                    <label>Email:</label>
+                    <input type="email" id="email" required>
+                    <span class="error-message" id="email-error"></span>
+                </div>
+                <div class="form-group">
+                    <label>Телефон:</label>
+                    <input type="tel" id="phone" pattern="[0-9]{10,}">
+                    <span class="error-message" id="phone-error"></span>
+                </div>
+                <button type="submit">Отправить</button>
+            </form>
+            <div id="form-success" class="success-message"></div>
+        </div>
+
+        <div class="component todo-component">
+            <h2>To-Do список</h2>
+            <div class="todo-input-group">
+                <input type="text" id="todo-input" placeholder="Новая задача...">
+                <button id="add-todo-btn">Добавить</button>
+            </div>
+            <ul id="todo-list"></ul>
+        </div>
+
+        <div class="component progress-component">
+            <h2>Прогресс-бар</h2>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="progress-controls">
+                <button onclick="updateProgress(-10)">-10%</button>
+                <button onclick="updateProgress(10)">+10%</button>
+                <button onclick="resetProgress()">Сброс</button>
+            </div>
+            <p id="progress-text">0%</p>
+        </div>
+
+        <div class="component font-component">
+            <h2>Переключатель размера шрифта</h2>
+            <div class="font-controls">
+                <button onclick="changeFontSize('small')">Маленький</button>
+                <button onclick="changeFontSize('medium')">Средний</button>
+                <button onclick="changeFontSize('large')">Большой</button>
+            </div>
+            <p id="sample-text" class="sample-text medium">Это пример текста для изменения размера шрифта. Выберите размер кнопками выше.</p>
+        </div>
+
+        <div class="component hover-component">
+            <h2>Анимация при наведении</h2>
+            <div class="hover-items">
+                <div class="hover-card">Карточка 1</div>
+                <div class="hover-card">Карточка 2</div>
+                <div class="hover-card">Карточка 3</div>
+                <div class="hover-card">Карточка 4</div>
+            </div>
+        </div>
+    </main>
+    
+    <script src="scripts/theme.js"></script>
+    <script src="scripts/calc.js"></script>
+    <script src="scripts/form.js"></script>
+    <script src="scripts/todo.js"></script>
+    <script src="scripts/progress.js"></script>
+    <script src="scripts/font.js"></script>
+    <script src="scripts/hover.js"></script>
+</body>
+</html>
